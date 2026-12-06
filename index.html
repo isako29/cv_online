@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corneil Ekofo — IT Support Analyst</title>
+    <meta
+      name="description"
+      content="Bilingual (French/English) IT Support Analyst experienced in ServiceNow, Windows 10/11, macOS, Microsoft 365, Entra ID, Active Directory, Intune, and networking."
+    />
+    <meta property="og:title" content="Corneil Ekofo — IT Support Analyst" />
+    <meta
+      property="og:description"
+      content="Bilingual FR/EN IT Support Analyst • ServiceNow • Active Directory • Microsoft 365 • Intune • Networking"
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="topbar" role="banner">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand" aria-label="Corneil Ekofo">
+          <span class="brand-badge" aria-hidden="true">CE</span>
+          <span class="brand-name">Corneil Ekofo</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#summary" data-i18n-nav="summary">Summary</a>
+          <a href="#skills" data-i18n-nav="skills">Skills</a>
+          <a href="#experience" data-i18n-nav="experience">Experience</a>
+          <a href="#projects" data-i18n-nav="projects">Projects</a>
+          <a href="#education" data-i18n-nav="education">Education</a>
+        </nav>
+
+        <div class="toolbar-actions">
+          <button
+            type="button"
+            id="lang-toggle"
+            class="btn btn-ghost btn-lang"
+            aria-label="Switch language"
+          >
+            <span class="lang-pill" data-lang-option="en">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-pill" data-lang-option="fr">FR</span>
+          </button>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn btn-ghost btn-icon"
+            aria-label="Toggle light or dark theme"
+          >
+            <svg
+              class="icon icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg
+              class="icon icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <button type="button" id="print-btn" class="btn btn-primary">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span id="print-label">Print / PDF</span>
+          </button>
+        </div>
+      </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <main id="main-content" class="container main-layout">
+      <section id="top" class="hero card" aria-labelledby="hero-name">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-top">
+          <div class="hero-identity">
+            <div class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="hero-badge">Bilingual FR / EN • CompTIA A+ (In Progress)</span>
+            </div>
+            <h1 id="hero-name" class="hero-name">Corneil Ekofo</h1>
+            <p id="hero-role" class="hero-role">IT Support Analyst</p>
+            <p id="hero-tagline" class="hero-tagline"></p>
+          </div>
+
+          <aside class="spec-panel" aria-label="Profile overview">
+            <div class="spec-panel-bar">
+              <div class="spec-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span id="spec-title" class="spec-title">system_profile.json</span>
+            </div>
+            <dl id="spec-list" class="spec-list"></dl>
+          </aside>
+        </div>
+
+        <div class="contact-bar" id="contact-bar"></div>
+
+        <div class="highlights-grid" id="highlights-grid"></div>
+      </section>
+
+      <section id="summary" class="section card reveal" aria-labelledby="heading-summary">
+        <div class="section-header">
+          <h2 id="heading-summary" class="section-title">Professional Summary</h2>
+        </div>
+        <p id="summary-text" class="summary-text"></p>
+      </section>
+
+      <section id="skills" class="section card reveal" aria-labelledby="heading-skills">
+        <div class="section-header section-header-wrap">
+          <h2 id="heading-skills" class="section-title">Core Skills</h2>
+          <div
+            id="skill-filters"
+            class="filter-group"
+            role="tablist"
+            aria-label="Filter skills by category"
+          ></div>
+        </div>
+        <div id="skills-grid" class="skills-grid"></div>
+      </section>
+
+      <section id="experience" class="section card reveal" aria-labelledby="heading-experience">
+        <div class="section-header">
+          <h2 id="heading-experience" class="section-title">Professional Experience</h2>
+        </div>
+        <div id="experience-list" class="timeline"></div>
+      </section>
+
+      <section id="projects" class="section card reveal" aria-labelledby="heading-projects">
+        <div class="section-header">
+          <h2 id="heading-projects" class="section-title">Technical Projects</h2>
+        </div>
+        <div id="projects-list" class="projects-wrapper"></div>
+      </section>
+
+      <div class="two-col-grid">
+        <section id="education" class="section card reveal" aria-labelledby="heading-education">
+          <div class="section-header">
+            <h2 id="heading-education" class="section-title">Education</h2>
+          </div>
+          <div id="education-list" class="education-list"></div>
+        </section>
+
+        <section id="additional" class="section card reveal" aria-labelledby="heading-additional">
+          <div class="section-header">
+            <h2 id="heading-additional" class="section-title">Additional Information</h2>
+          </div>
+          <ul id="additional-list" class="check-list"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p id="footer-note"></p>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
