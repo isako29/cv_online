@@ -23,7 +23,10 @@
     <link rel="stylesheet" href="./styles/main.css" />
   </head>
   <body>
-    <div class="ambient-bg" aria-hidden="true"></div>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+    </div>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <header class="topbar" role="banner">
@@ -111,18 +114,29 @@
     <main id="main-content" class="container main-layout">
       <section id="top" class="hero card" aria-labelledby="hero-name">
         <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+
         <div class="hero-top">
           <div class="hero-identity">
-            <div class="status-badge">
+            <div class="status-badge hero-stagger" style="--stagger: 0">
               <span class="status-dot" aria-hidden="true"></span>
               <span id="hero-badge">Bilingual FR / EN • CompTIA A+ (In Progress)</span>
             </div>
-            <h1 id="hero-name" class="hero-name">Corneil Ekofo</h1>
-            <p id="hero-role" class="hero-role">IT Support Analyst</p>
-            <p id="hero-tagline" class="hero-tagline"></p>
+            <h1 id="hero-name" class="hero-name hero-stagger" style="--stagger: 1">
+              Corneil Ekofo
+            </h1>
+            <p id="hero-role" class="hero-role hero-stagger" style="--stagger: 2">
+              IT Support Analyst
+            </p>
+            <p id="hero-tagline" class="hero-tagline hero-stagger" style="--stagger: 3"></p>
           </div>
 
-          <aside class="spec-panel" aria-label="Profile overview">
+          <aside
+            class="spec-panel hero-stagger"
+            style="--stagger: 2"
+            aria-label="Profile overview"
+          >
             <div class="spec-panel-bar">
               <div class="spec-dots" aria-hidden="true">
                 <span></span><span></span><span></span>
@@ -133,16 +147,18 @@
           </aside>
         </div>
 
-        <div class="contact-bar" id="contact-bar"></div>
-
-        <div class="highlights-grid" id="highlights-grid"></div>
+        <div class="contact-bar hero-stagger" id="contact-bar" style="--stagger: 4"></div>
       </section>
 
-      <section id="summary" class="section card reveal" aria-labelledby="heading-summary">
-        <div class="section-header">
-          <h2 id="heading-summary" class="section-title">Professional Summary</h2>
-        </div>
-        <p id="summary-text" class="summary-text"></p>
+      <section class="intro-bento reveal" aria-label="Overview and highlights">
+        <article id="summary" class="section card summary-card" aria-labelledby="heading-summary">
+          <div class="section-header">
+            <h2 id="heading-summary" class="section-title">Professional Summary</h2>
+          </div>
+          <p id="summary-text" class="summary-text"></p>
+        </article>
+
+        <aside class="highlights-bento" id="highlights-grid" aria-label="Key metrics"></aside>
       </section>
 
       <section id="skills" class="section card reveal" aria-labelledby="heading-skills">
@@ -194,6 +210,27 @@
         <p id="footer-note"></p>
       </div>
     </footer>
+
+    <button
+      type="button"
+      id="back-to-top"
+      class="back-to-top"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      <svg
+        class="icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m18 15-6-6-6 6"></path>
+      </svg>
+    </button>
 
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 

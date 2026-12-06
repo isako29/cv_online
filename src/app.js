@@ -15,6 +15,11 @@ const ICON_PATHS = {
     '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
   copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
+  server:
+    '<rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/>',
+  terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>',
+  cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  voip: '<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>',
 };
 
 const state = {
@@ -93,6 +98,14 @@ function createTagList(tags) {
   return container;
 }
 
+function getCompanyInitials(name) {
+  const words = name.trim().split(/\s+/);
+  if (words.length >= 2) {
+    return `${words[0][0]}${words[1][0]}`.toUpperCase();
+  }
+  return name.slice(0, 2).toUpperCase();
+}
+
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", state.theme);
 }
@@ -117,6 +130,10 @@ function renderStaticLabels(locale) {
   document.getElementById("lang-toggle").setAttribute("aria-label", locale.actions.toggleLangAria);
   document.getElementById("theme-toggle").setAttribute("aria-label", locale.actions.toggleThemeAria);
   document.getElementById("print-label").textContent = locale.actions.printPdf;
+
+  const backTopBtn = document.getElementById("back-to-top");
+  backTopBtn.setAttribute("aria-label", locale.actions.backToTop);
+  backTopBtn.setAttribute("title", locale.actions.backToTop);
 
   document.getElementById("hero-badge").textContent = locale.hero.availabilityBadge;
   document.getElementById("hero-name").textContent = CV_DATA.profile.name;
@@ -186,7 +203,7 @@ function renderHighlights(locale) {
   grid.replaceChildren();
 
   locale.highlights.forEach((item) => {
-    const box = el("div", "highlight-item");
+    const box = el("div", "highlight-item spotlight-card");
     box.append(el("span", "highlight-value", item.value), el("span", "highlight-label", item.label));
     grid.appendChild(box);
   });
@@ -222,9 +239,10 @@ function renderSkills(locale) {
       ? locale.skills
       : locale.skills.filter((skill) => skill.category === state.skillFilter);
 
-  items.forEach((skill) => {
-    const card = el("article", "skill-card");
+  items.forEach((skill, idx) => {
+    const card = el("article", "skill-card spotlight-card");
     card.dataset.category = skill.category;
+    card.style.setProperty("--idx", String(idx));
 
     const head = el("div", "skill-card-head");
     head.append(
@@ -246,12 +264,18 @@ function renderExperience(locale) {
   list.replaceChildren();
 
   locale.experience.forEach((job) => {
-    const item = el("article", "timeline-item");
+    const item = el("article", "timeline-item spotlight-card");
     const header = el("div", "timeline-header");
-    const titleWrap = el("div");
-    titleWrap.append(
+    const titleWrap = el("div", "timeline-title-wrap");
+    const textWrap = el("div");
+    textWrap.append(
       el("h3", "timeline-role", job.role),
       el("div", "timeline-org", `${job.company} • ${job.location}`)
+    );
+
+    titleWrap.append(
+      el("span", "company-monogram", getCompanyInitials(job.company)),
+      textWrap
     );
 
     header.append(titleWrap, el("span", "timeline-period", job.period));
@@ -280,10 +304,16 @@ function renderProjects(locale) {
 
     const grid = el("div", "projects-grid");
     group.items.forEach((proj, idx) => {
-      const card = el("article", "project-card");
+      const card = el("article", "project-card spotlight-card");
       const labNum = String(idx + 1).padStart(2, "0");
+
+      const topRow = el("div", "project-card-top");
+      const iconBox = el("span", "project-icon-box");
+      iconBox.appendChild(createIcon(proj.icon || "terminal"));
+      topRow.append(iconBox, el("span", "project-lab-badge", `LAB ${labNum}`));
+
       card.append(
-        el("span", "project-lab-badge", `LAB ${labNum}`),
+        topRow,
         el("h4", "project-card-title", proj.label),
         el("p", "project-card-detail", proj.detail),
         createTagList(proj.tags)
@@ -299,7 +329,7 @@ function renderEducation(locale) {
   list.replaceChildren();
 
   locale.education.forEach((edu) => {
-    const item = el("article", "edu-item");
+    const item = el("article", "edu-item spotlight-card");
     item.append(
       el("h3", "edu-degree", edu.degree),
       el("p", "edu-meta", edu.institution),
@@ -364,12 +394,48 @@ function showToast(message) {
   }, 2400);
 }
 
-function updateScrollProgress() {
+function revealVisibleSections() {
+  const thresholdY = window.innerHeight * 0.94;
+  document.querySelectorAll(".reveal:not(.is-visible)").forEach((node) => {
+    if (node.getBoundingClientRect().top <= thresholdY) {
+      node.classList.add("is-visible");
+    }
+  });
+}
+
+function handleScrollEffects() {
   const bar = document.getElementById("scroll-progress");
-  if (!bar) return;
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-  bar.style.width = `${(ratio * 100).toFixed(1)}%`;
+  if (bar) {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    bar.style.width = `${(ratio * 100).toFixed(1)}%`;
+  }
+
+  const backTopBtn = document.getElementById("back-to-top");
+  if (backTopBtn) {
+    backTopBtn.classList.toggle("is-visible", window.scrollY > 360);
+  }
+
+  revealVisibleSections();
+}
+
+function setupSpotlightTracking() {
+  const main = document.getElementById("main-content");
+  if (!main) return;
+
+  main.addEventListener(
+    "pointermove",
+    (event) => {
+      const card = event.target.closest(".spotlight-card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty("--mx", `${x.toFixed(1)}%`);
+      card.style.setProperty("--my", `${y.toFixed(1)}%`);
+    },
+    { passive: true }
+  );
 }
 
 function setupObservers() {
@@ -384,7 +450,7 @@ function setupObservers() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
     reveals.forEach((node) => revealObs.observe(node));
 
@@ -433,10 +499,15 @@ function bindEvents() {
     window.print();
   });
 
-  window.addEventListener("scroll", updateScrollProgress, { passive: true });
+  document.getElementById("back-to-top").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  window.addEventListener("scroll", handleScrollEffects, { passive: true });
 }
 
 bindEvents();
 renderAll();
 setupObservers();
-updateScrollProgress();
+setupSpotlightTracking();
+handleScrollEffects();

@@ -34,6 +34,7 @@ export const CV_DATA = {
         themeDark: "Dark mode",
         toggleThemeAria: "Toggle light or dark theme",
         toggleLangAria: "Switch language to French",
+        backToTop: "Back to top",
       },
       hero: {
         role: "IT Support Analyst",
@@ -195,23 +196,27 @@ export const CV_DATA = {
           period: "2025 – 2026",
           items: [
             {
+              icon: "server",
               label: "Windows Server & Active Directory",
               detail:
                 "Installed and configured Windows Server 2019 with Active Directory; managed users, groups and permissions in a lab environment.",
               tags: ["Windows Server 2019", "Active Directory", "Permissions"],
             },
             {
+              icon: "terminal",
               label: "Linux Virtualization",
               detail: "Deployed and managed Linux virtual machines and services.",
               tags: ["Linux", "Virtual Machines", "System Services"],
             },
             {
+              icon: "cloud",
               label: "Cloud & Automation (AWS / Ansible)",
               detail:
                 "Deployed a multi-server AWS EC2 setup with nginx load balancing; used Ansible automation.",
               tags: ["AWS EC2", "Nginx", "Load Balancing", "Ansible"],
             },
             {
+              icon: "voip",
               label: "VoIP / SIP Simulation",
               detail:
                 "Practiced SIP/VoIP call-quality concepts in a simulated environment.",
@@ -259,6 +264,7 @@ export const CV_DATA = {
         themeDark: "Mode sombre",
         toggleThemeAria: "Basculer entre le thème clair et sombre",
         toggleLangAria: "Passer le site en anglais",
+        backToTop: "Haut de page",
       },
       hero: {
         role: "Analyste Support TI",
@@ -420,23 +426,27 @@ export const CV_DATA = {
           period: "2025 – 2026",
           items: [
             {
+              icon: "server",
               label: "Windows Server & Active Directory",
               detail:
                 "Installation et configuration de Windows Server 2019 avec Active Directory ; gestion des utilisateurs, groupes et permissions en environnement de laboratoire.",
               tags: ["Windows Server 2019", "Active Directory", "Permissions"],
             },
             {
+              icon: "terminal",
               label: "Virtualisation Linux",
               detail: "Déploiement et gestion de machines virtuelles et services Linux.",
               tags: ["Linux", "Machines virtuelles", "Services système"],
             },
             {
+              icon: "cloud",
               label: "Cloud & Automatisation (AWS / Ansible)",
               detail:
                 "Déploiement d'une architecture multi-serveurs AWS EC2 avec répartition de charge Nginx et automatisation via Ansible.",
               tags: ["AWS EC2", "Nginx", "Load Balancing", "Ansible"],
             },
             {
+              icon: "voip",
               label: "Simulation VoIP / SIP",
               detail:
                 "Mise en pratique des concepts de qualité d'appel SIP/VoIP dans un environnement simulé.",
